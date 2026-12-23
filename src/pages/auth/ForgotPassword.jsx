@@ -17,7 +17,7 @@ export default function ForgotPassword() {
       <style>{`
         .forgot-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#f7f5f0}
         .forgot-visual{background:linear-gradient(#102e2660,#102e26d9),url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400') center/cover;display:flex;align-items:flex-end;padding:55px;color:white}
-        .forgot-visual h1{font:48px Georgia;line-height:1.15;margin:0 0 15px}
+        .forgot-visual h1{color: #b79266;font:48px Georgia;line-height:1.15;margin:0 0 15px}
         .forgot-visual p{font-size:14px;line-height:1.8;color:#eee5d8;max-width:430px}
         .forgot-content{display:grid;place-items:center;padding:30px}
         .forgot-form{width:100%;max-width:410px}

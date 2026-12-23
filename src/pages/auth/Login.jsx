@@ -32,7 +32,7 @@ export default function Login() {
       <style>{`
         .auth-login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:#f7f5f0}
         .auth-login-visual{background:linear-gradient(#102e2670,#102e26b8),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400') center/cover;display:flex;align-items:flex-end;padding:55px;color:white}
-        .auth-login-visual h1{font:48px Georgia;max-width:480px;line-height:1.15;margin:0 0 15px}
+        .auth-login-visual h1{color: #b79266;font:48px Georgia;max-width:480px;line-height:1.15;margin:0 0 15px}
         .auth-login-visual p{font-size:14px;line-height:1.8;color:#eee5d8;max-width:430px}
         .auth-login-content{display:grid;place-items:center;padding:30px}
         .auth-login-form{width:100%;max-width:410px}
