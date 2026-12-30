@@ -1,11 +1,13 @@
 
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { hashPassword } from "../../utils/password";
+import { useDispatch, useStore } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { FiMail, FiLock, FiArrowRight } from "react-icons/fi";
 import { login } from "../../redux/authSlice";
 
 export default function Login() {
+  const store = useStore();
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -13,16 +15,15 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleSubmit = e => {
+  const handleSubmit = async e => {
     e.preventDefault();
     setError("");
 
-    const result = dispatch(login({ email, password }));
-
-    if (result?.error) {
-      setError(result.error.message || "Incorrect email or password.");
-      return;
-    }
+    if (!window.crypto?.subtle) return setError("Open the demo on localhost or HTTPS.");
+    const passwordHash = await hashPassword(password);
+    dispatch(login({ email, passwordHash }));
+    const authError = store.getState().auth.error;
+    if (authError) return setError(authError);
 
     navigate("/");
   };
@@ -31,7 +32,7 @@ export default function Login() {
     <>
       <style>{`
         .auth-login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:#f7f5f0}
-        .auth-login-visual{background:linear-gradient(#102e2670,#102e26b8),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400') center/cover;display:flex;align-items:flex-end;padding:55px;color:white}
+        .auth-login-visual{background:linear-gradient(#102e2670,#102e26b8),url('/images/restaurant/hero.jpeg') center/cover;display:flex;align-items:flex-end;padding:55px;color:white}
         .auth-login-visual h1{font:48px Georgia;max-width:480px;line-height:1.15;margin:0 0 15px}
         .auth-login-visual p{font-size:14px;line-height:1.8;color:#eee5d8;max-width:430px}
         .auth-login-content{display:grid;place-items:center;padding:30px}
@@ -39,7 +40,7 @@ export default function Login() {
         .auth-login-brand{font:29px Georgia;color:#173f35;margin-bottom:45px}
         .auth-login-brand span{color:#b18a50}
         .auth-login-form h2{font:34px Georgia;color:#173f35;margin:0 0 10px}
-        .auth-login-sub{color:#89877e;font-size:13px;margin-bottom:30px}
+        .auth-login-sub{color:#635f55;font-size:13px;margin-bottom:30px}
         .auth-login-label{display:block;font-size:12px;color:#536057;margin:18px 0 8px}
         .auth-login-input{display:flex;align-items:center;gap:11px;background:#fffdf9;border:1px solid #e6dfd4;border-radius:9px;padding:0 13px}
         .auth-login-input svg{color:#a28b66}
@@ -66,7 +67,7 @@ export default function Login() {
           <form className="auth-login-form" onSubmit={handleSubmit}>
             <div className="auth-login-brand">Tap<span>Resto.</span></div>
             <h2>Welcome back</h2>
-            <p className="auth-login-sub">Sign in to access your restaurant dashboard.</p>
+            <p className="auth-login-sub">Demo sign-in · Use a test password only.</p>
 
             <label className="auth-login-label">Email address</label>
             <div className="auth-login-input">

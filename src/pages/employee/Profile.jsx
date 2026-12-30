@@ -1,5 +1,5 @@
 import { updateProfile } from "../../redux/authSlice";
-import { useDispatch,useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import {
   FiUser,
@@ -30,10 +30,11 @@ export default function Profile() {
   };
 
   const handleSubmit = (e) => {
-  e.preventDefault();
-  dispatch(updateProfile(form));
-  setMessage("Your profile information has been updated.");
-};
+    e.preventDefault();
+    if (!form.name.trim()) return alert("Enter your name.");
+    dispatch(updateProfile(form));
+    setMessage("Your profile information has been updated.");
+  };
 
   const initial = form.name
     ? form.name.charAt(0).toUpperCase()
@@ -453,7 +454,7 @@ export default function Profile() {
                     <div className="employee-profile-input">
                       <FiMail />
                       <input
-                        name="email"
+                        name="email" readOnly
                         type="email"
                         value={form.email}
                         onChange={handleChange}

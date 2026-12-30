@@ -1,11 +1,12 @@
 import { useSelector } from "react-redux";
+import BookingForm from "./BookingForm";
 import { Link } from "react-router-dom";
 import { FiCalendar, FiClock, FiUsers, FiMapPin, FiArrowRight } from "react-icons/fi";
 export default function MyReservations() {
   const reservations = useSelector((state) => state.reservations.reservations);
   const user = useSelector((state) => state.auth.user);
   const myReservations = reservations.filter(
-    (reservation) => reservation.customerEmail === user?.email
+    (reservation) => reservation.customerId === user?.id
   );
 
   return (
@@ -23,7 +24,7 @@ export default function MyReservations() {
           border-radius: 18px;
           background:
             linear-gradient(90deg, rgba(13,45,36,.95), rgba(13,45,36,.35)),
-            url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400") center/cover;
+            url("/images/restaurant/interior.png") center/cover;
           display: flex;
           flex-direction: column;
           justify-content: center;
@@ -81,7 +82,7 @@ export default function MyReservations() {
 
         .myreservation-list {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
           gap: 20px;
         }
 
@@ -258,6 +259,8 @@ export default function MyReservations() {
           <h1>My Reservations</h1>
           <p>Every great experience begins with a reservation.<br />Manage and follow your upcoming visits.</p>
         </section>
+
+        <BookingForm />
 
         <div className="myreservations-heading">
           <div>

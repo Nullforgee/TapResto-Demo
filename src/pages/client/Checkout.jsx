@@ -2,8 +2,7 @@
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
-import { clearCart } from "../../redux/cartSlice";
-import { addOrder } from "../../redux/orderSlice";
+import { placeOrder } from "../../redux/checkout";
 
 export default function Checkout() {
   const dispatch = useDispatch();
@@ -16,7 +15,7 @@ export default function Checkout() {
     name: user?.name || "",
     email: user?.email || "",
     phone: user?.phone || "",
-    address: "",
+    address: user.address || "",
     paymentMethod: "Cash",
     notes: ""
   });
@@ -43,32 +42,13 @@ export default function Checkout() {
       return;
     }
 
-    if (!form.name || !form.email || !form.phone || !form.address) {
+    if (!form.name.trim() || !form.phone.trim() || !form.address.trim()) {
       setError("Please complete all required fields.");
       return;
     }
 
-    const order = {
-      customer: form.name,
-      customerEmail: form.email,
-      phone: form.phone,
-      address: form.address,
-      dishes: cartItems.map((item) => item.name),
-      quantity: cartItems.reduce(
-        (sum, item) => sum + item.quantity,
-        0
-      ),
-      total: total,
-      status: "Pending",
-      date: new Date().toISOString().split("T")[0],
-      paymentMethod: form.paymentMethod,
-      notes: form.notes
-    };
-
-    dispatch(addOrder(order));
-    dispatch(clearCart());
-
-    navigate("/order-confirmation");
+    const id = dispatch(placeOrder(form));
+    if (id) navigate("/order-confirmation?id=" + id, { replace: true });
   };
 
   return (
@@ -83,7 +63,7 @@ export default function Checkout() {
           min-height: 220px;
           border-radius: 18px;
           background: linear-gradient(90deg,#102e26ed,#102e2640),
-          url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400") center/cover;
+          url("/images/restaurant/hero.jpeg") center/cover;
           display: flex;
           align-items: center;
           padding: 40px;
@@ -304,7 +284,7 @@ export default function Checkout() {
                   <label>Email *</label>
                   <input
                     type="email"
-                    name="email"
+                    name="email" readOnly
                     value={form.email}
                     onChange={handleChange}
                     required
@@ -323,7 +303,7 @@ export default function Checkout() {
                 </div>
 
                 <div className="checkout-field">
-                  <label>Payment Method *</label>
+                  <label>Payment Method (demo only) *</label>
                   <select
                     name="paymentMethod"
                     value={form.paymentMethod}

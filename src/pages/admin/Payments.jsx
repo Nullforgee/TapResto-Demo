@@ -1,3 +1,5 @@
+import { updateOrder } from "../../redux/orderSlice";
+import { today } from "../../utils/date";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -21,6 +23,7 @@ import {
 
 function Payments() {
   const dispatch = useDispatch();
+  const orders = useSelector(state => state.orders.orders);
   const payments = useSelector((state) => state.payments.payments);
 
   const emptyForm = {
@@ -30,7 +33,7 @@ function Payments() {
     amount: "",
     method: "Cash",
     status: "Pending",
-    date: new Date().toISOString().split("T")[0]
+    date: today()
   };
 
   const [form, setForm] = useState(emptyForm);
@@ -78,15 +81,7 @@ function Payments() {
 
   const openEditForm = (payment) => {
     setEditingPayment(payment);
-    setForm({
-      order: payment.order,
-      customer: payment.customer,
-      customerEmail: payment.customerEmail,
-      amount: payment.amount,
-      method: payment.method,
-      status: payment.status,
-      date: payment.date
-    });
+    setForm({ ...payment });
     setShowForm(true);
   };
 
@@ -97,6 +92,19 @@ function Payments() {
   };
 
   const handleChange = (e) => {
+    if (e.target.name === "order") {
+      const order = orders.find(item => item.number === e.target.value);
+      if (!order) return setForm(emptyForm);
+      return setForm({
+        ...form,
+        order: order.number,
+        customer: order.customer,
+        customerEmail: order.customerEmail || "",
+        customerId: order.customerId,
+        amount: order.total,
+        method: order.paymentMethod || "Cash"
+      });
+    }
     setForm({
       ...form,
       [e.target.name]: e.target.value
@@ -106,26 +114,14 @@ function Payments() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const paymentData = {
-      ...form,
-      order: form.order.trim(),
-      customer: form.customer.trim(),
-      customerEmail: form.customerEmail.trim(),
-      amount: Number(form.amount)
-    };
+    const order = orders.find(item => item.number === form.order);
+    if (!order || form.date < order.date) return alert("Choose a payment date on or after the order date.");
 
-    if (editingPayment) {
-      dispatch(updatePayment({
-        id: editingPayment.id,
-        ...paymentData
-      }));
-    } else {
-      dispatch(addPayment({
-        id: Date.now(),
-        ...paymentData
-      }));
+    if (editingPayment) dispatch(updatePayment(form));
+    else dispatch(addPayment(form));
+    if (order.paymentMethod !== form.method) {
+      dispatch(updateOrder({ id: order.id, paymentMethod: form.method }));
     }
-
     closeForm();
   };
 
@@ -707,7 +703,7 @@ function Payments() {
         <div>
           <div className="payments-hero-label">Financial Management</div>
           <h1>Payments & Transactions</h1>
-          <p>Monitor payments, track revenue and manage every transaction.</p>
+          <p>Demo payments only. No money is transferred.</p>
 
           <button className="payments-add-btn" onClick={openAddForm}>
             <FiPlus /> Add New Payment
@@ -899,59 +895,23 @@ function Payments() {
             <form className="payments-form" onSubmit={handleSubmit}>
               <label>
                 Order Number
-                <input
-                  type="text"
-                  name="order"
-                  value={form.order}
-                  onChange={handleChange}
-                  placeholder="Example: ORD-004"
-                  required
-                />
+                <select name="order" required value={form.order} disabled={!!editingPayment} onChange={handleChange}>
+                  <option value="">Choose an order without a payment</option>
+                  {orders.filter(order => order.number === form.order ||
+                    !payments.some(payment => payment.order === order.number)
+                  ).map(order => (
+                    <option key={order.id} value={order.number}>{order.number} · {order.customer}</option>
+                  ))}
+                </select>
               </label>
 
-              <label>
-                Customer Name
-                <input
-                  type="text"
-                  name="customer"
-                  value={form.customer}
-                  onChange={handleChange}
-                  placeholder="Enter customer name"
-                  required
-                />
-              </label>
-
-              <label className="full-width">
-                Customer Email
-                <input
-                  type="email"
-                  name="customerEmail"
-                  value={form.customerEmail}
-                  onChange={handleChange}
-                  placeholder="customer@example.com"
-                  required
-                />
-              </label>
-
-              <label>
-                Amount (DH)
-                <input
-                  type="number"
-                  name="amount"
-                  value={form.amount}
-                  onChange={handleChange}
-                  min="0.01"
-                  step="0.01"
-                  placeholder="Enter amount"
-                  required
-                />
-              </label>
+              <p>{form.customer} {form.customerEmail} {form.amount} DH</p>
 
               <label>
                 Payment Date
                 <input
                   type="date"
-                  name="date"
+                  name="date" max={today()}
                   value={form.date}
                   onChange={handleChange}
                   required

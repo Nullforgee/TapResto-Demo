@@ -76,6 +76,9 @@ function Dishes() {
       return;
     }
 
+    if (dishes.some(dish => dish.id !== editId && dish.name.toLowerCase() === form.name.trim().toLowerCase())) {
+      return alert("This dish already exists.");
+    }
     const dishData = {
       ...form,
       name: form.name.trim(),
@@ -587,7 +590,7 @@ function Dishes() {
         <div className="dishes-grid">
           {filteredDishes.map((dish) => (
             <div className="dish-card" key={dish.id}>
-              <img
+              <img onError={e => { e.currentTarget.src = "/images/dishes/burger.jpeg"; }}
                 src={dish.image || "/images/dishes/burger.jpeg"}
                 alt={dish.name}
               />

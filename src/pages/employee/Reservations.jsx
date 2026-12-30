@@ -1,3 +1,4 @@
+import { canBook } from "../../utils/booking";
 
 import { useDispatch, useSelector } from "react-redux";
 import { updateReservation } from "../../redux/reservationSlice";
@@ -14,6 +15,7 @@ import {
 } from "react-icons/fi";
 
 export default function Reservations() {
+  const tables = useSelector(state => state.tables.tables);
   const dispatch = useDispatch();
 
   const reservations = useSelector(
@@ -54,6 +56,9 @@ export default function Reservations() {
   });
 
   const changeStatus = (reservation, status) => {
+    if (status !== "Cancelled" && !canBook(tables, reservations, reservation)) {
+      return alert("Choose a future time and an available table first.");
+    }
     dispatch(updateReservation({ ...reservation, status }));
   };
 

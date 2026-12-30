@@ -1,3 +1,4 @@
+import { activeBooking } from "../../utils/booking";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -8,6 +9,8 @@ import {
 function Tables() {
   const dispatch = useDispatch();
   const tables = useSelector((state) => state.tables.tables);
+  const reservations = useSelector(state => state.reservations.reservations);
+  const bookings = number => reservations.filter(item => item.table === "T" + number && activeBooking(item));
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("All");
   const [showForm, setShowForm] = useState(false);
@@ -72,6 +75,11 @@ function Tables() {
 
     const tableNumber = Number(form.number);
 
+    const current = tables.find(table => table.id === editId);
+    if (current && bookings(current.number).some(item =>
+      tableNumber !== current.number || form.capacity < item.guests || form.status !== "Available"
+    )) return alert("Move or cancel the affected bookings first.");
+
     const numberExists = tables.some(
       (table) =>
         table.number === tableNumber && table.id !== editId
@@ -107,11 +115,16 @@ function Tables() {
   };
 
   const handleDelete = () => {
+    const table = tables.find(item => item.id === deleteId);
+    if (bookings(table.number).length) return alert("Move or cancel this table’s bookings first.");
     dispatch(deleteTable(deleteId));
     setDeleteId(null);
   };
 
   const changeStatus = (table, newStatus) => {
+    if (newStatus !== "Available" && bookings(table.number).length) {
+      return alert("Move or cancel this table’s bookings first.");
+    }
     dispatch(
       updateTable({
         ...table,
@@ -242,7 +255,7 @@ function Tables() {
 
                 <div className="table-information">
                   <h3>Table {table.number}</h3>
-                  <p>♙ {table.capacity} Seats</p>
+                  <p>♙ {table.capacity} Seats · {bookings(table.number).length} bookings</p>
                 </div>
 
                 <div className="table-card-actions">

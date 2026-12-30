@@ -105,6 +105,7 @@ function Employees() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    if (!form.name.trim() || !form.phone.trim()) return alert("Enter a name and phone number.");
     const emailExists = employees.some(
       (employee) =>
         employee.email.toLowerCase() ===

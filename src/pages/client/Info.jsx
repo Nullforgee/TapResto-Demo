@@ -6,7 +6,7 @@ export default function Info() {
     <>
       <style>{`
         .info-page{color:#263d32}
-        .info-hero{padding:50px;border-radius:18px;background:linear-gradient(90deg,#102e26ed,#102e2640),url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1300") center/cover;color:white}
+        .info-hero{padding:50px;border-radius:18px;background:linear-gradient(90deg,#102e26ed,#102e2640),url("/images/restaurant/hero.jpeg") center/cover;color:white}
         .info-hero span{color:#d9bd88;letter-spacing:3px;font-size:11px}
         .info-hero h1{font:45px Georgia;margin:15px 0}
         .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:30px 0}

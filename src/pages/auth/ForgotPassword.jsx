@@ -16,7 +16,7 @@ export default function ForgotPassword() {
     <>
       <style>{`
         .forgot-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#f7f5f0}
-        .forgot-visual{background:linear-gradient(#102e2660,#102e26d9),url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400') center/cover;display:flex;align-items:flex-end;padding:55px;color:white}
+        .forgot-visual{background:linear-gradient(#102e2660,#102e26d9),url('/images/restaurant/about.jpeg') center/cover;display:flex;align-items:flex-end;padding:55px;color:white}
         .forgot-visual h1{font:48px Georgia;line-height:1.15;margin:0 0 15px}
         .forgot-visual p{font-size:14px;line-height:1.8;color:#eee5d8;max-width:430px}
         .forgot-content{display:grid;place-items:center;padding:30px}
@@ -47,7 +47,7 @@ export default function ForgotPassword() {
           <form className="forgot-form" onSubmit={handleSubmit}>
             <div className="forgot-brand">Tap<span>Resto.</span></div>
             <h2>Forgot password?</h2>
-            <p>Enter the email address associated with your account. We will help you recover access.</p>
+            <p>Enter the email address associated with your account. Password recovery requires a server and is simulated here.</p>
 
             <label className="forgot-label">Email address</label>
             <div className="forgot-input">
@@ -60,7 +60,7 @@ export default function ForgotPassword() {
             {sent && (
               <div className="forgot-success">
                 <FiCheckCircle />
-                Request received for {email}. Email recovery is not connected yet.
+                Demo only. No email was sent and your password was not changed.
               </div>
             )}
 

@@ -27,12 +27,12 @@ export default function Navbar() {
   const isClient = user?.role === "client";
 
   const myOrders = isClient
-    ? orders.filter(order => order.customerEmail === user?.email)
+    ? orders.filter(order => order.customerId === user?.id)
     : orders;
 
   const myReservations = isClient
     ? reservations.filter(
-        reservation => reservation.customerEmail === user?.email
+        reservation => reservation.customerId === user?.id
       )
     : reservations;
 
@@ -284,8 +284,10 @@ export default function Navbar() {
           }
 
           .tap-popup {
-            width: 270px;
-            right: -5px;
+            position: fixed;
+            width: min(270px, calc(100vw - 90px));
+            top: 65px;
+            right: 10px;
           }
         }
       `}</style>

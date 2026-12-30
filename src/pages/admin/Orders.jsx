@@ -1,3 +1,6 @@
+import { today } from "../../utils/date";
+import { orderTotals } from "../../redux/checkout";
+import { updatePayment, deletePayment } from "../../redux/paymentSlice";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -10,15 +13,14 @@ function Orders() {
   const dispatch = useDispatch();
 
   const orders = useSelector((state) => state.orders.orders);
+  const payments = useSelector(state => state.payments.payments);
   const dishes = useSelector((state) => state.dishes.dishes);
 
   const emptyForm = {
     customer: "",
     dishes: [],
-    quantity: 1,
-    total: "",
     status: "Pending",
-    date: new Date().toISOString().split("T")[0]
+    date: today()
   };
 
   const [form, setForm] = useState(emptyForm);
@@ -63,15 +65,7 @@ function Orders() {
   const openEditForm = (order) => {
     setEditingOrder(order);
 
-    setForm({
-      customer: order.customer,
-      dishes: [...(order.dishes || [])],
-      quantity: order.quantity,
-      total: order.total,
-      status: order.status,
-      date: order.date
-    });
-
+    setForm({ ...order });
     setShowForm(true);
   };
 
@@ -91,22 +85,30 @@ function Orders() {
     });
   };
 
-  const handleDishChange = (e) => {
-    const selectedDishes = Array.from(
-      e.target.selectedOptions,
-      (option) => option.value
-    );
+  const choices = [
+    ...form.dishes,
+    ...dishes.filter(dish => dish.available && !form.dishes.some(item => item.id === dish.id))
+  ];
 
-    setForm({
-      ...form,
-      dishes: selectedDishes
+  const handleDishChange = (e) => {
+    const selected = Array.from(e.target.selectedOptions, option => {
+      const dish = choices.find(item => item.id === Number(option.value));
+      return { ...dish, quantity: dish.quantity || 1 };
     });
+    setForm({ ...form, dishes: selected });
+  };
+
+  const changeQuantity = (id, quantity) => {
+    const items = form.dishes.map(dish =>
+      dish.id === id ? { ...dish, quantity: Number(quantity) } : dish
+    );
+    setForm({ ...form, dishes: items });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (form.dishes.length === 0) {
+    if (!form.customer.trim() || form.dishes.length === 0) {
       alert("Please select at least one dish.");
       return;
     }
@@ -114,18 +116,16 @@ function Orders() {
     const orderData = {
       ...form,
       customer: form.customer.trim(),
-      quantity: Number(form.quantity),
-      total: Number(form.total)
+      ...orderTotals(form.dishes)
     };
 
     if (editingOrder) {
-      dispatch(
-        updateOrder({
-          id: editingOrder.id,
-          number: editingOrder.number,
-          ...orderData
-        })
-      );
+      const payment = payments.find(item => item.order === editingOrder.number);
+      if (payment && payment.date < orderData.date) return alert("The order date cannot follow its payment.");
+      if (payment) {
+        dispatch(updatePayment({ ...payment, amount: orderData.total, customer: orderData.customer }));
+      }
+      dispatch(updateOrder(orderData));
     } else {
       dispatch(addOrder(orderData));
     }
@@ -145,6 +145,8 @@ function Orders() {
   const handleDelete = () => {
     if (!orderToDelete) return;
 
+    const payment = payments.find(item => item.order === orderToDelete.number);
+    if (payment) dispatch(deletePayment(payment.id));
     dispatch(deleteOrder(orderToDelete.id));
     setOrderToDelete(null);
   };
@@ -648,7 +650,7 @@ function Orders() {
                   <td>{order.customer}</td>
 
                   <td className="order-dishes">
-                    {(order.dishes || []).join(", ")}
+                    {order.dishes.map(dish => dish.name + " × " + dish.quantity).join(", ")}
                   </td>
 
                   <td>{order.quantity}</td>
@@ -726,12 +728,12 @@ function Orders() {
                 Dishes
                 <select
                   multiple
-                  value={form.dishes}
+                  value={form.dishes.map(dish => dish.id)}
                   onChange={handleDishChange}
                   required
                 >
-                  {dishes.map((dish) => (
-                    <option key={dish.id} value={dish.name}>
+                  {choices.map((dish) => (
+                    <option key={dish.id} value={dish.id}>
                       {dish.name}
                     </option>
                   ))}
@@ -742,36 +744,20 @@ function Orders() {
                 </span>
               </label>
 
-              <label>
-                Quantity
-                <input
-                  type="number"
-                  name="quantity"
-                  value={form.quantity}
-                  onChange={handleChange}
-                  min="1"
-                  required
-                />
-              </label>
-
-              <label>
-                Total (DH)
-                <input
-                  type="number"
-                  name="total"
-                  value={form.total}
-                  onChange={handleChange}
-                  min="0"
-                  step="0.01"
-                  required
-                />
-              </label>
+              {form.dishes.map(dish => (
+                <label key={dish.id}>
+                  {dish.name} × {dish.price} DH
+                  <input type="number" min="1" required value={dish.quantity || ""}
+                    onChange={e => changeQuantity(dish.id, e.target.value)} />
+                </label>
+              ))}
+              <strong>Total: {orderTotals(form.dishes).total} DH</strong>
 
               <label>
                 Date
                 <input
                   type="date"
-                  name="date"
+                  name="date" max={today()}
                   value={form.date}
                   onChange={handleChange}
                   required
@@ -818,7 +804,7 @@ function Orders() {
             <p>
               Are you sure you want to delete order{" "}
               <strong>{orderToDelete.number}</strong>?
-              This action cannot be undone.
+              This also removes the linked payment and cannot be undone.
             </p>
 
             <div className="orders-modal-actions">

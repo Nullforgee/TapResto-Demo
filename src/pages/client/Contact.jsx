@@ -445,7 +445,7 @@ export default function Contact() {
 
               {success && (
                 <div className="contact-success">
-                  Thank you! Your message has been recorded successfully.
+                  Demo only. No message was sent or saved. Delivery requires a server.
                 </div>
               )}
 
@@ -500,7 +500,7 @@ export default function Contact() {
                 <small>We appreciate your feedback.</small>
 
                 <button type="submit">
-                  Send Message <FiSend />
+                  Simulate sending <FiSend />
                 </button>
               </div>
 

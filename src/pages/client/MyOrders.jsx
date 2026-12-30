@@ -16,7 +16,7 @@ export default function MyOrders() {
   const user = useSelector((state) => state.auth.user);
 
   const myOrders = orders.filter(
-    (order) => order.customerEmail === user?.email
+    (order) => order.customerId === user?.id
   );
 
   const completedOrders = myOrders.filter(
@@ -37,37 +37,6 @@ export default function MyOrders() {
     if (status === "Pending") return "pending";
     if (status === "Cancelled") return "cancelled";
     return "default";
-  };
-
-  const getDishImage = (dish) => {
-    if (typeof dish === "object" && dish.image) {
-      return dish.image;
-    }
-
-    const dishName = typeof dish === "object" ? dish.name : dish;
-
-    const imageNames = {
-      "Grilled Salmon": "Grilled Salmon.jpeg",
-      "Caesar Salad": "Caesar Salad.jpeg",
-      "Chocolate Fondant": "Chocolate Fondant.jpeg",
-      "Burger": "burger.jpeg",
-      "Pasta": "pasta.jpeg",
-      "Pizza": "pizza.jpeg",
-      "Salad": "salad.jpeg",
-      "Drink": "drink.jpeg"
-    };
-
-    return `/images/dishes/${imageNames[dishName] || "burger.jpeg"}`;
-  };
-
-  const getDishName = (dish) => {
-    return typeof dish === "object" ? dish.name : dish;
-  };
-
-  const getDishQuantity = (dish, order) => {
-    return typeof dish === "object"
-      ? dish.quantity || 1
-      : order.quantity || 1;
   };
 
   return (
@@ -181,6 +150,7 @@ export default function MyOrders() {
         }
 
         .myorder-card {
+          min-width: 0;
           background: #fffdf9;
           border: 1px solid #eee8df;
           border-radius: 15px;
@@ -273,7 +243,7 @@ export default function MyOrders() {
 
         .myorder-dishes {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+          grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
           gap: 14px;
           margin-bottom: 20px;
         }
@@ -543,8 +513,8 @@ export default function MyOrders() {
                     {dishes.map((dish, index) => (
                       <div className="myorder-dish" key={dish?.id || index}>
                         <img
-                          src={getDishImage(dish)}
-                          alt={getDishName(dish) || "Dish"}
+                          src={dish.image}
+                          alt={dish.name || "Dish"}
                           onError={(e) => {
                             e.target.onerror = null;
                             e.target.src = "/images/dishes/burger.jpeg";
@@ -552,9 +522,9 @@ export default function MyOrders() {
                         />
 
                         <div className="myorder-dish-info">
-                          <h4>{getDishName(dish) || "Unknown dish"}</h4>
+                          <h4>{dish.name || "Unknown dish"}</h4>
                           <p>
-                            Quantity: {getDishQuantity(dish, order)}
+                            Quantity: {dish.quantity}
                           </p>
                         </div>
                       </div>
@@ -566,7 +536,7 @@ export default function MyOrders() {
                       <FiPackage />
                       <div>
                         Dishes
-                        <strong>{dishes.length} dish(es)</strong>
+                        <strong>{order.quantity} dish(es)</strong>
                       </div>
                     </div>
 

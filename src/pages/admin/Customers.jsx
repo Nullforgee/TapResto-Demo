@@ -88,6 +88,7 @@ function Customers() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    if (!form.name.trim() || !form.phone.trim()) return alert("Enter a name and phone number.");
     const emailExists = customers.some(
       (customer) =>
         customer.email.toLowerCase() === form.email.trim().toLowerCase() &&

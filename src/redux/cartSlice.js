@@ -13,6 +13,8 @@ const cartSlice = createSlice({
     addToCart: (state, action) => {
       const newItem = action.payload;
 
+      if (newItem.available === false) return;
+
       const existingItem = state.items.find(
         (item) => item.id === newItem.id
       );
@@ -40,7 +42,7 @@ const cartSlice = createSlice({
         (item) => item.id === id
       );
 
-      if (item && quantity >= 1) {
+      if (item && Number.isInteger(quantity) && quantity >= 1) {
         item.quantity = quantity;
       }
     },
@@ -48,6 +50,10 @@ const cartSlice = createSlice({
     clearCart: (state) => {
       state.items = [];
     }
+  },
+  extraReducers: builder => {
+    builder.addCase("auth/logout", () => initialState);
+    builder.addCase("auth/login", () => initialState);
   }
 });
 

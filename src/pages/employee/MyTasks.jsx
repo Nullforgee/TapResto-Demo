@@ -1,3 +1,5 @@
+import { setTasks } from "../../redux/taskSlice";
+import { useSelector, useDispatch } from "react-redux";
 import { useState } from "react";
 import {
   FiPlus,
@@ -9,11 +11,9 @@ import {
 } from "react-icons/fi";
 
 export default function MyTasks() {
-  const [tasks, setTasks] = useState([
-    { id: 1, title: "Prepare the dining room", done: false },
-    { id: 2, title: "Check the tables", done: true },
-    { id: 3, title: "Prepare customer orders", done: false }
-  ]);
+  const tasks = useSelector(state => state.tasks);
+  const dispatch = useDispatch();
+  const saveTasks = items => dispatch(setTasks(items));
 
   const [title, setTitle] = useState("");
 
@@ -29,10 +29,10 @@ export default function MyTasks() {
 
     if (!title.trim()) return;
 
-    setTasks([
+    saveTasks([
       ...tasks,
       {
-        id: Date.now(),
+        id: Math.max(0, ...tasks.map(task => task.id)) + 1,
         title: title.trim(),
         done: false
       }
@@ -42,7 +42,7 @@ export default function MyTasks() {
   };
 
   const toggleTask = (id) => {
-    setTasks(
+    saveTasks(
       tasks.map((task) =>
         task.id === id
           ? { ...task, done: !task.done }
@@ -52,7 +52,7 @@ export default function MyTasks() {
   };
 
   const deleteTask = (id) => {
-    setTasks(tasks.filter((task) => task.id !== id));
+    saveTasks(tasks.filter((task) => task.id !== id));
   };
 
   return (

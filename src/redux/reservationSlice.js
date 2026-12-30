@@ -2,10 +2,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
+  nextId: 4,
   reservations: [
     {
       id: 1,
-      customer: "Amine El Fassi",
+      customer: "client",
+      customerId: 1,
       customerEmail: "client@tapresto.com",
       date: "2026-12-15",
       time: "19:00",
@@ -41,7 +43,7 @@ const reservationSlice = createSlice({
   initialState,
   reducers: {
     addReservation: (state, action) => {
-      state.reservations.push(action.payload);
+      state.reservations.push({ ...action.payload, id: state.nextId++ });
     },
 
     updateReservation: (state, action) => {

@@ -23,6 +23,7 @@ export default function Profile() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!form.name.trim()) return alert("Enter your name.");
     dispatch(updateProfile(form));
     setSuccess(true);
   };
@@ -295,7 +296,7 @@ export default function Profile() {
                 <label>Email Address</label>
                 <input
                   type="email"
-                  name="email"
+                  name="email" readOnly
                   value={form.email}
                   onChange={handleChange}
                   placeholder="Enter your email"

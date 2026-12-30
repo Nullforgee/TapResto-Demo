@@ -2,6 +2,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
+  nextId: 3,
   reviews: [
     {
       id: 1,
@@ -14,7 +15,7 @@ const initialState = {
     {
       id: 2,
       customer: "Amine El Fassi",
-      customerEmail: "client@tapresto.com",
+      customerEmail: "amine@example.com",
       rating: 4,
       comment: "Beautiful restaurant and delicious dishes.",
       date: "2026-12-16"
@@ -28,10 +29,10 @@ const reviewSlice = createSlice({
 
   reducers: {
     addReview: (state, action) => {
-      state.reviews.push({
-        id: Date.now(),
+      state.reviews.unshift({
         date: new Date().toISOString().split("T")[0],
-        ...action.payload
+        ...action.payload,
+        id: state.nextId++
       });
     },
 
@@ -53,6 +54,7 @@ const reviewSlice = createSlice({
 
     setReviews: (state, action) => {
       state.reviews = action.payload;
+      state.nextId = Math.max(state.nextId, ...action.payload.map(item => item.id + 1));
     }
   }
 });

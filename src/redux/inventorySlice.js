@@ -2,6 +2,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
+  nextId: 5,
   inventory: [
     { id: 1, name: "Salmon", category: "Seafood", quantity: 15, unit: "kg", minimum: 5 },
     { id: 2, name: "Tomatoes", category: "Vegetables", quantity: 30, unit: "kg", minimum: 10 },
@@ -15,7 +16,7 @@ const inventorySlice = createSlice({
   initialState,
   reducers: {
     addInventory: (state, action) => {
-      state.inventory.push({ id: Date.now(), ...action.payload });
+      state.inventory.push({ ...action.payload, id: state.nextId++ });
     },
 
     updateInventory: (state, action) => {
@@ -33,6 +34,7 @@ const inventorySlice = createSlice({
 
     setInventory: (state, action) => {
       state.inventory = action.payload;
+      state.nextId = Math.max(state.nextId, ...action.payload.map(item => item.id + 1));
     }
   }
 });

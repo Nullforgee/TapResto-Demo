@@ -58,10 +58,13 @@ function Inventory() {
     (item) => Number(item.quantity) <= Number(item.minimum)
   ).length;
 
-  const totalQuantity = inventory.reduce(
-    (total, item) => total + Number(item.quantity || 0),
-    0
-  );
+  const totals = {};
+  inventory.forEach(item => {
+    totals[item.unit] = (totals[item.unit] || 0) + item.quantity;
+  });
+  const totalQuantity = Object.entries(totals)
+    .map(([unit, quantity]) => quantity.toLocaleString("fr-FR") + " " + unit)
+    .join(" · ") || "0";
 
   const openAddForm = () => {
     setEditingItem(null);
@@ -101,6 +104,11 @@ function Inventory() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    if (!form.name.trim()) return setError("Enter a product name.");
+    if (["piece", "box"].includes(form.unit) &&
+        ![form.quantity, form.minimum].every(value => Number.isInteger(Number(value)))) {
+      return setError("Use whole numbers for pieces and boxes.");
+    }
     const nameExists = inventory.some(
       (item) =>
         item.name.toLowerCase() === form.name.trim().toLowerCase() &&
@@ -813,7 +821,7 @@ function Inventory() {
           </div>
           <div>
             <span>Total Quantity</span>
-            <strong>{totalQuantity.toLocaleString("fr-FR")}</strong>
+            <strong>{totalQuantity}</strong>
           </div>
         </div>
       </div>

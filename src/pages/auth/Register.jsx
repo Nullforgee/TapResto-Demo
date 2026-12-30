@@ -1,18 +1,20 @@
 
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { hashPassword } from "../../utils/password";
+import { useDispatch, useStore } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { FiUser, FiMail, FiLock } from "react-icons/fi";
 import { register } from "../../redux/authSlice";
 
 export default function Register() {
+  const store = useStore();
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({ name: "", email: "", password: "", confirmPassword: "" });
   const [error, setError] = useState("");
 
-  const handleSubmit = e => {
+  const handleSubmit = async e => {
     e.preventDefault();
     setError("");
 
@@ -26,16 +28,12 @@ export default function Register() {
       return;
     }
 
-    const result = dispatch(register({
-      name: form.name,
-      email: form.email,
-      password: form.password
-    }));
-
-    if (result?.error) {
-      setError(result.error.message || "Registration failed.");
-      return;
-    }
+    if (!form.name.trim()) return setError("Enter your name.");
+    if (!window.crypto?.subtle) return setError("Open the demo on localhost or HTTPS.");
+    const passwordHash = await hashPassword(form.password);
+    dispatch(register({ name: form.name, email: form.email, passwordHash }));
+    const authError = store.getState().auth.error;
+    if (authError) return setError(authError);
 
     navigate("/login");
   };
@@ -44,7 +42,7 @@ export default function Register() {
     <>
       <style>{`
         .auth-register{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#f7f5f0}
-        .auth-register-visual{background:linear-gradient(#102e2660,#102e26d9),url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400') center/cover;display:flex;align-items:flex-end;padding:55px;color:white}
+        .auth-register-visual{background:linear-gradient(#102e2660,#102e26d9),url('/images/restaurant/about.jpeg') center/cover;display:flex;align-items:flex-end;padding:55px;color:white}
         .auth-register-visual h1{font:48px Georgia;line-height:1.15;margin:0 0 15px}
         .auth-register-visual p{font-size:14px;line-height:1.8;color:#eee5d8;max-width:430px}
         .auth-register-content{display:grid;place-items:center;padding:30px}
@@ -76,7 +74,7 @@ export default function Register() {
           <form className="auth-register-form" onSubmit={handleSubmit}>
             <div className="auth-register-brand">Tap<span>Resto.</span></div>
             <h2>Create account</h2>
-            <p className="auth-register-sub">Enter your details to get started.</p>
+            <p className="auth-register-sub">Demo only. Use a fictional email and a test password.</p>
 
             <label>Full name</label>
             <div className="auth-register-input"><FiUser /><input required placeholder="Your full name" value={form.name} onChange={e => setForm({...form,name:e.target.value})} /></div>

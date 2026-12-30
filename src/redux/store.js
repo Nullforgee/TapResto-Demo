@@ -1,6 +1,7 @@
 
 import { configureStore } from "@reduxjs/toolkit";
 
+import taskReducer from "./taskSlice";
 import authReducer from "./authSlice";
 import dishReducer from "./dishSlice";
 import reservationReducer from "./reservationSlice";
@@ -10,11 +11,12 @@ import employeeReducer from "./employeeSlice";
 import inventoryReducer from "./inventorySlice";
 import tableReducer from "./tableSlice";
 import paymentReducer from "./paymentSlice";
-import loggerMiddleware from "./loggerMiddleware";
+import { loadDemo, saveDemo } from "./storage";
 import cartReducer from "./cartSlice";
 import reviewReducer from "./reviewSlice";
 const store = configureStore({
   reducer: {
+    tasks: taskReducer,
     auth: authReducer,
     dishes: dishReducer,
     reservations: reservationReducer,
@@ -28,8 +30,10 @@ const store = configureStore({
     reviews: reviewReducer
   },
 
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(loggerMiddleware)
+  preloadedState: loadDemo(),
+  devTools: false
 });
+
+store.subscribe(() => saveDemo(store));
 
 export default store;

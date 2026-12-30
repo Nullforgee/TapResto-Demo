@@ -2,6 +2,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
+  nextId: 4,
   employees: [
     {
       id: 1,
@@ -36,8 +37,8 @@ const employeeSlice = createSlice({
   reducers: {
     addEmployee: (state, action) => {
       state.employees.push({
-        id: Date.now(),
-        ...action.payload
+        ...action.payload,
+        id: state.nextId++
       });
     },
 
@@ -59,6 +60,7 @@ const employeeSlice = createSlice({
 
     setEmployees: (state, action) => {
       state.employees = action.payload;
+      state.nextId = Math.max(state.nextId, ...action.payload.map(item => item.id + 1));
     }
   }
 });

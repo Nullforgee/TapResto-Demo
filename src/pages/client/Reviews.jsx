@@ -1,24 +1,13 @@
 
 import { useState } from "react";
-import { useSelector } from "react-redux";
+import { addReview } from "../../redux/reviewSlice";
+import { useDispatch, useSelector } from "react-redux";
 
 export default function Reviews() {
   const user = useSelector((state) => state.auth.user);
 
-  const [reviews, setReviews] = useState([
-    {
-      id: 1,
-      name: "Sara Benali",
-      rating: 5,
-      comment: "Excellent food and wonderful service!"
-    },
-    {
-      id: 2,
-      name: "Amine El Fassi",
-      rating: 4,
-      comment: "Beautiful restaurant and delicious dishes."
-    }
-  ]);
+  const dispatch = useDispatch();
+  const reviews = useSelector(state => state.reviews.reviews);
 
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
@@ -26,14 +15,8 @@ export default function Reviews() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const newReview = {
-      id: Date.now(),
-      name: user?.name || "Customer",
-      rating,
-      comment
-    };
-
-    setReviews([newReview, ...reviews]);
+    if (!comment.trim()) return;
+    dispatch(addReview({ customer: user.name, rating, comment: comment.trim() }));
     setComment("");
     setRating(5);
   };
@@ -42,7 +25,7 @@ export default function Reviews() {
     <>
       <style>{`
         .reviews-page{color:#263d32}
-        .reviews-hero{padding:40px;border-radius:17px;background:linear-gradient(90deg,#102e26ed,#102e2640),url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1300") center/cover;color:white}
+        .reviews-hero{padding:40px;border-radius:17px;background:linear-gradient(90deg,#102e26ed,#102e2640),url("/images/restaurant/hero.jpeg") center/cover;color:white}
         .reviews-hero span{color:#d9bd88;letter-spacing:3px;font-size:11px}
         .reviews-hero h1{font:42px Georgia}
         .reviews-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:30px}
@@ -98,7 +81,7 @@ export default function Reviews() {
 
             {reviews.map((review) => (
               <article className="review-item" key={review.id}>
-                <h3>{review.name}</h3>
+                <h3>{review.customer}</h3>
                 <div className="review-stars">
                   {"★".repeat(review.rating)}
                   {"☆".repeat(5 - review.rating)}

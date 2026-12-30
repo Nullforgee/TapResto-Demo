@@ -1,19 +1,17 @@
 
 import { useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { FiCheck, FiCalendar, FiClock, FiUsers, FiMapPin, FiArrowRight } from "react-icons/fi";
 
 export default function ReservationConfirmation() {
   const reservations = useSelector((state) => state.reservations.reservations);
   const user = useSelector((state) => state.auth.user);
 
-  const myReservations = reservations.filter(
-    (reservation) => reservation.customerEmail === user?.email
+  const [params] = useSearchParams();
+  const reservation = reservations.find(item =>
+    item.id === Number(params.get("id")) && item.customerId === user.id
   );
-
-  const reservation = myReservations.length
-    ? myReservations[myReservations.length - 1]
-    : null;
+  if (!reservation) return <Navigate to="/reservations" replace />;
 
   return (
     <>

@@ -10,7 +10,7 @@ export default function Payments() {
   const user = useSelector((state) => state.auth.user);
 
   const myPayments = payments.filter(
-    (payment) => payment.customerEmail === user?.email
+    (payment) => payment.customerId === user?.id
   );
 
   const totalPaid = myPayments
@@ -52,7 +52,7 @@ export default function Payments() {
           border-radius: 20px;
           background:
             linear-gradient(110deg, rgba(10,38,31,.97), rgba(16,61,51,.82), rgba(16,61,51,.35)),
-            url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400") center/cover;
+            url("/images/restaurant/interior.png") center/cover;
           display: flex;
           align-items: center;
           justify-content: space-between;

@@ -36,7 +36,7 @@ export default function AppLayout() {
 
         @media(max-width: 900px) {
           .tap-main {
-            margin-left: 0;
+            margin-left: 70px;
           }
 
           .tap-content {

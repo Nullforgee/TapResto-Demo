@@ -2,6 +2,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
+  nextId: 6,
   dishes: [
     {
       id: 1,
@@ -56,12 +57,9 @@ const dishSlice = createSlice({
   initialState,
   reducers: {
     addDish: (state, action) => {
-      const newId =
-        Math.max(...state.dishes.map((dish) => dish.id), 0) + 1;
-
       state.dishes.push({
         ...action.payload,
-        id: newId
+        id: state.nextId++
       });
     },
 
@@ -83,6 +81,7 @@ const dishSlice = createSlice({
 
     setDishes: (state, action) => {
       state.dishes = action.payload;
+      state.nextId = Math.max(state.nextId, ...action.payload.map(item => item.id + 1));
     }
   }
 });

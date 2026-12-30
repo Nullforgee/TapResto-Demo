@@ -38,7 +38,7 @@ export default function Cart() {
 
         .cart-header {
           background: linear-gradient(90deg, #102e26ed, #102e2640),
-          url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400") center/cover;
+          url("/images/restaurant/hero.jpeg") center/cover;
           min-height: 230px;
           border-radius: 18px;
           display: flex;
@@ -55,6 +55,7 @@ export default function Cart() {
         }
 
         .cart-header h1 {
+          color: white;
           font: 43px Georgia;
           margin: 12px 0;
         }
@@ -281,7 +282,7 @@ export default function Cart() {
             <div className="cart-list">
               {cartItems.map((item) => (
                 <article className="cart-item" key={item.id}>
-                  <img
+                  <img onError={e => { e.currentTarget.src = "/images/dishes/burger.jpeg"; }}
                     src={item.image || "/images/dishes/burger.jpeg"}
                     alt={item.name}
                   />

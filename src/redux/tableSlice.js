@@ -2,6 +2,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
+  nextId: 7,
   tables: [
     { id: 1, number: 1, capacity: 2, status: "Available" },
     { id: 2, number: 2, capacity: 4, status: "Occupied" },
@@ -17,7 +18,7 @@ const tableSlice = createSlice({
   initialState,
   reducers: {
     addTable: (state, action) => {
-      state.tables.push({ id: Date.now(), ...action.payload });
+      state.tables.push({ ...action.payload, id: state.nextId++ });
     },
 
     updateTable: (state, action) => {
@@ -35,6 +36,7 @@ const tableSlice = createSlice({
 
     setTables: (state, action) => {
       state.tables = action.payload;
+      state.nextId = Math.max(state.nextId, ...action.payload.map(item => item.id + 1));
     }
   }
 });

@@ -1,3 +1,5 @@
+import { today } from "../../utils/date";
+import { availableTables, canBook } from "../../utils/booking";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -7,6 +9,7 @@ import {
 } from "../../redux/reservationSlice";
 
 function Reservations() {
+  const tables = useSelector(state => state.tables.tables);
   const dispatch = useDispatch();
 
   const reservations = useSelector(
@@ -25,12 +28,14 @@ function Reservations() {
     date: "",
     time: "",
     guests: 2,
-    table: "T1",
+    table: "",
     status: "Pending"
   };
 
   const [form, setForm] = useState(emptyForm);
 
+  const clients = useSelector(state => state.auth.users);
+  const choices = availableTables(tables, reservations, form);
   const filteredReservations = reservations.filter((reservation) => {
     const matchesSearch =
       reservation.customer.toLowerCase().includes(search.toLowerCase()) ||
@@ -47,6 +52,7 @@ function Reservations() {
 
     setForm({
       ...form,
+      table: ["guests", "date", "time"].includes(name) ? "" : form.table,
       [name]: name === "guests" ? Number(value) : value
     });
   };
@@ -66,21 +72,14 @@ function Reservations() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (editId !== null) {
-      dispatch(
-        updateReservation({
-          ...form,
-          id: editId
-        })
-      );
-    } else {
-      dispatch(
-        addReservation({
-          ...form,
-          id: reservations.length + 1
-        })
-      );
+    if (!form.customer.trim() || !canBook(tables, reservations, form)) {
+      return alert("Enter a name, a future time and an available table.");
     }
+    const customerEmail = form.customerEmail.trim().toLowerCase();
+    const client = clients.find(user => user.role === "client" && user.email === customerEmail);
+    const booking = { ...form, customerEmail, customerId: client?.id };
+    if (editId !== null) dispatch(updateReservation(booking));
+    else dispatch(addReservation(booking));
 
     setShowForm(false);
     setForm(emptyForm);
@@ -92,13 +91,11 @@ function Reservations() {
     setDeleteId(null);
   };
 
-  const changeStatus = (reservation, newStatus) => {
-    dispatch(
-      updateReservation({
-        ...reservation,
-        status: newStatus
-      })
-    );
+  const changeStatus = (reservation, status) => {
+    if (status !== "Cancelled" && !canBook(tables, reservations, reservation)) {
+      return alert("Choose a future time and an available table first.");
+    }
+    dispatch(updateReservation({ ...reservation, status }));
   };
 
   const getStatusClass = (status) => {
@@ -353,7 +350,7 @@ function Reservations() {
                   <label>Date</label>
                   <input
                     type="date"
-                    name="date"
+                    name="date" min={today()}
                     value={form.date}
                     onChange={handleChange}
                     required
@@ -391,16 +388,14 @@ function Reservations() {
                 <div className="form-group">
                   <label>Table</label>
                   <select
-                    name="table"
+                    name="table" required
                     value={form.table}
                     onChange={handleChange}
                   >
-                    <option value="T1">Table T1</option>
-                    <option value="T2">Table T2</option>
-                    <option value="T3">Table T3</option>
-                    <option value="T4">Table T4</option>
-                    <option value="T5">Table T5</option>
-                    <option value="T6">Table T6</option>
+                    <option value="">Available tables · 90 min</option>
+                    {choices.map(table => (
+                      <option key={table.id} value={"T" + table.number}>T{table.number} · {table.capacity} seats</option>
+                    ))}
                   </select>
                 </div>
 

@@ -29,6 +29,7 @@ const allLinks = [
 
   { to: "/payments", label: "Payments", icon: <FiCreditCard />, permission: "payments" },
   { to: "/reviews", label: "Reviews", icon: <FiMessageSquare />, permission: "reviews" },
+  { to: "/info", label: "Information", icon: <FiInfo />, permission: "about" },
   { to: "/contact", label: "Contact", icon: <FiPhone />, permission: "contact" },
 
   { to: "/employee-dashboard", label: "My Dashboard", icon: <FiGrid />, permission: "employeeDashboard" },
@@ -211,6 +212,7 @@ export default function Sidebar() {
           {links.map(link => (
             <NavLink
               key={link.to}
+              aria-label={link.label} title={link.label}
               to={link.to}
               end={link.to === "/home" || link.to === "/dashboard"}
             >
@@ -221,7 +223,7 @@ export default function Sidebar() {
         </nav>
 
         <div className="tap-sidebar-bottom">
-          <NavLink to="/logout">
+          <NavLink to="/logout" aria-label="Sign out" title="Sign out">
             <FiLogOut />
             <span>Sign out</span>
           </NavLink>

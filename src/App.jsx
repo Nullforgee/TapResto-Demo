@@ -98,7 +98,7 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route index element={<HomeRedirect />} />
             <Route path="logout" element={<Logout />} />
-            <Route path="about" element={<About />} />
+            <Route path="about" element={<RoleRoute roles={["client"]}><About /></RoleRoute>} />
             <Route path="profile" element={<ProfilePage />} />
             <Route path="dashboard" element={<RoleRoute roles={["manager"]}><Dashboard /></RoleRoute>} />
             <Route path="home" element={<RoleRoute roles={["client"]}><Home /></RoleRoute>} />

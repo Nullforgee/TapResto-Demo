@@ -577,7 +577,7 @@ export default function Orders() {
                     <span>Items</span>
                     <strong>
                       {Array.isArray(order.dishes)
-                        ? order.dishes.join(", ")
+                        ? order.dishes.map(dish => dish.name + " × " + dish.quantity).join(", ")
                         : order.dishes}
                     </strong>
                   </div>

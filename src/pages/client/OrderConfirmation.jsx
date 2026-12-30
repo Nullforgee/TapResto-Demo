@@ -1,16 +1,16 @@
 
 import { useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 
 export default function OrderConfirmation() {
   const orders = useSelector((state) => state.orders.orders);
   const user = useSelector((state) => state.auth.user);
 
-  const myOrders = orders.filter(
-    (order) => order.customerEmail === user?.email
+  const [params] = useSearchParams();
+  const order = orders.find(item =>
+    item.id === Number(params.get("id")) && item.customerId === user.id
   );
-
-  const order = myOrders.length > 0 ? myOrders[myOrders.length - 1] : null;
+  if (!order) return <Navigate to="/orders" replace />;
 
   return (
     <>

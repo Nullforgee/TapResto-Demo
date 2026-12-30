@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../redux/cartSlice";
@@ -69,7 +70,7 @@ export default function Menu() {
           padding: 45px;
           border-radius: 18px;
           background: linear-gradient(90deg,#102e26ed,#102e2640),
-          url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1400") center/cover;
+          url("/images/restaurant/interior.png") center/cover;
           color: white;
         }
 
@@ -368,11 +369,11 @@ export default function Menu() {
             </button>
           ))}
 
-          <div className="cart-counter">
+          <Link to="/cart" className="cart-counter">
             <FiShoppingCart />
             My Cart
             <span>{cartCount}</span>
-          </div>
+          </Link>
         </div>
 
         {filteredDishes.length === 0 ? (
@@ -381,7 +382,7 @@ export default function Menu() {
           <div className="menu-grid">
             {filteredDishes.map((dish) => (
               <article className="menu-card" key={dish.id}>
-                <img
+                <img onError={e => { e.currentTarget.src = "/images/dishes/burger.jpeg"; }}
                   src={dish.image || "/images/dishes/burger.jpeg"}
                   alt={dish.name}
                 />

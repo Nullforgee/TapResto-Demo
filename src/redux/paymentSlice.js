@@ -2,36 +2,27 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
+  nextId: 3,
   payments: [
     {
       id: 1,
-      order: "ORD001",
+      order: "ORD-001",
       customer: "Amine El Fassi",
-      customerEmail: "client@tapresto.com",
-      amount: 250,
+      customerEmail: "amine@example.com",
+      amount: 220,
       method: "Cash",
       status: "Paid",
       date: "2026-12-15"
     },
     {
       id: 2,
-      order: "ORD002",
+      order: "ORD-002",
       customer: "Sara Benali",
       customerEmail: "sara@example.com",
-      amount: 420,
+      amount: 65,
       method: "Card",
       status: "Pending",
       date: "2026-12-16"
-    },
-    {
-      id: 3,
-      order: "ORD003",
-      customer: "Youssef Alaoui",
-      customerEmail: "youssef@example.com",
-      amount: 180,
-      method: "Cash",
-      status: "Paid",
-      date: "2026-12-17"
     }
   ]
 };
@@ -41,7 +32,8 @@ const paymentSlice = createSlice({
   initialState,
   reducers: {
     addPayment: (state, action) => {
-      state.payments.push(action.payload);
+      if (state.payments.some(item => item.order === action.payload.order)) return;
+      state.payments.push({ ...action.payload, id: state.nextId++ });
     },
 
     updatePayment: (state, action) => {

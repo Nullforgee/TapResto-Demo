@@ -1,23 +1,27 @@
+import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
+
 function Dashboard() {
+  const customers = useSelector(state => state.customers.customers);
+  const orders = useSelector(state => state.orders.orders);
+  const reservations = useSelector(state => state.reservations.reservations);
+  const revenue = orders.filter(order => order.status === "Completed")
+    .reduce((sum, order) => sum + order.total, 0);
   const stats = [
-    { title: "Total des clients", value: "248", icon: "👥", change: "+12%" },
-    { title: "Commandes", value: "156", icon: "🛍️", change: "+8%" },
-    { title: "Réservations", value: "42", icon: "📅", change: "+5%" },
-    { title: "Revenus", value: "18 500 DH", icon: "💰", change: "+15%" }
+    { title: "Total des clients", value: customers.length, icon: "👥" },
+    { title: "Commandes", value: orders.length, icon: "🛍️" },
+    { title: "Réservations", value: reservations.length, icon: "📅" },
+    { title: "Revenus", value: revenue.toLocaleString("fr-FR") + " DH", icon: "💰" }
   ];
 
-  const reservations = [
-    { name: "Sara El Amrani", date: "21 Décembre", time: "12:30", persons: 4, status: "Confirmée" },
-    { name: "Youssef Benali", date: "21 Décembre", time: "13:00", persons: 2, status: "En attente" },
-    { name: "Lina Haddad", date: "21 Décembre", time: "19:30", persons: 5, status: "Confirmée" },
-    { name: "Adam Karim", date: "22 Décembre", time: "20:00", persons: 3, status: "Annulée" }
-  ];
-
-  const popularDishes = [
-    { name: "Grilled Salmon", orders: 45, image: "/images/dishes/Grilled Salmon.jpeg" },
-    { name: "Classic Burger", orders: 38, image: "/images/dishes/burger.jpeg" },
-    { name: "Caesar Salad", orders: 29, image: "/images/dishes/Caesar Salad.jpeg" }
-  ];
+  const counts = {};
+  orders.filter(order => order.status !== "Cancelled").forEach(order => {
+    order.dishes.forEach(dish => {
+      if (!counts[dish.id]) counts[dish.id] = { ...dish, orders: 0 };
+      counts[dish.id].orders += dish.quantity;
+    });
+  });
+  const popularDishes = Object.values(counts).sort((a, b) => b.orders - a.orders).slice(0, 3);
 
   return (
     <div className="admin-dashboard">
@@ -255,7 +259,7 @@ function Dashboard() {
         </div>
 
         <div className="dashboard-date">
-          📅 21 Décembre 2026
+          📅 {new Date().toLocaleDateString("fr-FR", { dateStyle: "long" })}
         </div>
       </div>
 
@@ -264,7 +268,6 @@ function Dashboard() {
           <div className="stat-card" key={index}>
             <div className="stat-top">
               <div className="stat-icon">{stat.icon}</div>
-              <span className="stat-change">{stat.change}</span>
             </div>
 
             <h2>{stat.value}</h2>
@@ -277,7 +280,7 @@ function Dashboard() {
         <div className="dashboard-section">
           <div className="section-title">
             <h2>Réservations récentes</h2>
-            <span>Voir tout →</span>
+            <Link to="/reservations">Voir tout →</Link>
           </div>
 
           <div className="table-wrapper">
@@ -293,17 +296,17 @@ function Dashboard() {
               </thead>
 
               <tbody>
-                {reservations.map((reservation, index) => (
+                {reservations.slice(-4).reverse().map((reservation, index) => (
                   <tr key={index}>
-                    <td>{reservation.name}</td>
+                    <td>{reservation.customer}</td>
                     <td>{reservation.date}</td>
                     <td>{reservation.time}</td>
-                    <td>{reservation.persons}</td>
+                    <td>{reservation.guests}</td>
                     <td>
                       <span className={`status ${
-                        reservation.status === "Confirmée"
+                        reservation.status === "Confirmed"
                           ? "confirmed"
-                          : reservation.status === "En attente"
+                          : reservation.status === "Pending"
                           ? "pending"
                           : "cancelled"
                       }`}>
@@ -320,12 +323,12 @@ function Dashboard() {
         <div className="dashboard-section">
           <div className="section-title">
             <h2>Plats populaires</h2>
-            <span>Menu →</span>
+            <Link to="/dishes">Menu →</Link>
           </div>
 
           {popularDishes.map((dish, index) => (
             <div className="dish-item" key={index}>
-              <img src={dish.image} alt={dish.name} />
+              <img onError={e => { e.currentTarget.src = "/images/dishes/burger.jpeg"; }} src={dish.image} alt={dish.name} />
 
               <div className="dish-info">
                 <h4>{dish.name}</h4>
