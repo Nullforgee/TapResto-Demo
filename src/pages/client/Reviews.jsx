@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 
 import { useState } from "react";
 import { addReview } from "../../redux/reviewSlice";
@@ -25,7 +26,7 @@ export default function Reviews() {
     <>
       <style>{`
         .reviews-page{color:#263d32}
-        .reviews-hero{padding:40px;border-radius:17px;background:linear-gradient(90deg,#102e26ed,#102e2640),url("/images/restaurant/hero.jpeg") center/cover;color:white}
+        .reviews-hero{padding:40px;border-radius:17px;background:linear-gradient(90deg,#102e26ed,#102e2640),url("${publicImage("/images/restaurant/hero.jpeg")}") center/cover;color:white}
         .reviews-hero span{color:#d9bd88;letter-spacing:3px;font-size:11px}
         .reviews-hero h1{font:42px Georgia}
         .reviews-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:30px}

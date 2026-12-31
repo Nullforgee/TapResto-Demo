@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 
 import { NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -199,7 +200,7 @@ export default function Sidebar() {
 
       <aside className="tap-sidebar">
         <div className="tap-brand">
-          <img src="/images/logo.png" alt="TapResto logo" />
+          <img src={publicImage("/images/logo.png")} alt="TapResto logo" />
           <div>
             <h2>TapResto</h2>
             <span>{ROLE_LABELS[role] || role.toUpperCase()} SPACE</span>

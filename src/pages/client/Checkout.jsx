@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
@@ -63,7 +64,7 @@ export default function Checkout() {
           min-height: 220px;
           border-radius: 18px;
           background: linear-gradient(90deg,#102e26ed,#102e2640),
-          url("/images/restaurant/hero.jpeg") center/cover;
+          url("${publicImage("/images/restaurant/hero.jpeg")}") center/cover;
           display: flex;
           align-items: center;
           padding: 40px;

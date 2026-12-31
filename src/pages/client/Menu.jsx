@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -70,7 +71,7 @@ export default function Menu() {
           padding: 45px;
           border-radius: 18px;
           background: linear-gradient(90deg,#102e26ed,#102e2640),
-          url("/images/restaurant/interior.png") center/cover;
+          url("${publicImage("/images/restaurant/interior.png")}") center/cover;
           color: white;
         }
 
@@ -382,8 +383,8 @@ export default function Menu() {
           <div className="menu-grid">
             {filteredDishes.map((dish) => (
               <article className="menu-card" key={dish.id}>
-                <img onError={e => { e.currentTarget.src = "/images/dishes/burger.jpeg"; }}
-                  src={dish.image || "/images/dishes/burger.jpeg"}
+                <img onError={e => { e.currentTarget.src = publicImage("/images/dishes/burger.jpeg"); }}
+                  src={publicImage(dish.image || "/images/dishes/burger.jpeg")}
                   alt={dish.name}
                 />
 

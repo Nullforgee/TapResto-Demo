@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
@@ -42,7 +43,7 @@ export default function Profile() {
           border-radius: 18px;
           background:
             linear-gradient(90deg, #102e26f2, #102e2670),
-            url("/images/restaurant/interior.png") center/cover;
+            url("${publicImage("/images/restaurant/interior.png")}") center/cover;
           color: white;
           display: flex;
           flex-direction: column;

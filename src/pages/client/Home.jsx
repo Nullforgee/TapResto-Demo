@@ -1,10 +1,11 @@
+import { publicImage } from "../../utils/publicImage";
 import { Link } from "react-router-dom";
 export default function Home() {
   return (
     <>
       <style>{`
         .client-home{color:#263d32}
-        .home-hero{min-height:470px;border-radius:20px;background:linear-gradient(90deg,#102e26ed,#102e2640),url("/images/restaurant/interior.png") center/cover;display:flex;align-items:center;padding:55px;color:white}
+        .home-hero{min-height:470px;border-radius:20px;background:linear-gradient(90deg,#102e26ed,#102e2640),url("${publicImage("/images/restaurant/interior.png")}") center/cover;display:flex;align-items:center;padding:55px;color:white}
         .home-hero span{color:#d9bd88;letter-spacing:3px;font-size:11px}
         .home-hero h1{color:#ffffff;font:55px Georgia;max-width:600px;line-height:1.15;margin:18px 0}
         .home-hero p{max-width:470px;color:#eee5d8;line-height:1.8;font-size:14px}

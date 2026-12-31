@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 import { updateProfile } from "../../redux/authSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
@@ -53,7 +54,7 @@ export default function Profile() {
           border-radius: 22px;
           background:
             linear-gradient(90deg, rgba(10,31,25,.88), rgba(10,31,25,.25)),
-            url('/images/restaurant/interior.png') center/cover;
+            url('${publicImage("/images/restaurant/interior.png")}') center/cover;
           padding: 35px;
           display: flex;
           flex-direction: column;

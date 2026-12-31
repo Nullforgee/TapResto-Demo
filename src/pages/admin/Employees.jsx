@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -165,7 +166,7 @@ function Employees() {
           margin-bottom: 28px;
           background:
             linear-gradient(90deg, rgba(10,35,29,.96), rgba(15,61,62,.78)),
-            url('/images/restaurant/interior.png') center/cover;
+            url('${publicImage("/images/restaurant/interior.png")}') center/cover;
           display: flex;
           justify-content: space-between;
           align-items: center;

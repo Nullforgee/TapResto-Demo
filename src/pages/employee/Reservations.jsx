@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 import { canBook } from "../../utils/booking";
 
 import { useDispatch, useSelector } from "react-redux";
@@ -75,7 +76,7 @@ export default function Reservations() {
     }
   };
 
-  const reservationImage = "/images/restaurant/interior.png";
+  const reservationImage = publicImage("/images/restaurant/interior.png");
 
   const stats = [
     {
@@ -125,7 +126,7 @@ export default function Reservations() {
           align-items: center;
           background:
             linear-gradient(90deg, rgba(16,46,38,.97), rgba(16,46,38,.72), rgba(16,46,38,.15)),
-            url('/images/restaurant/interior.png') center/cover;
+            url('${publicImage("/images/restaurant/interior.png")}') center/cover;
           position: relative;
           overflow: hidden;
         }

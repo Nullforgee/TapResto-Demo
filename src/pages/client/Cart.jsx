@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -38,7 +39,7 @@ export default function Cart() {
 
         .cart-header {
           background: linear-gradient(90deg, #102e26ed, #102e2640),
-          url("/images/restaurant/hero.jpeg") center/cover;
+          url("${publicImage("/images/restaurant/hero.jpeg")}") center/cover;
           min-height: 230px;
           border-radius: 18px;
           display: flex;
@@ -282,8 +283,8 @@ export default function Cart() {
             <div className="cart-list">
               {cartItems.map((item) => (
                 <article className="cart-item" key={item.id}>
-                  <img onError={e => { e.currentTarget.src = "/images/dishes/burger.jpeg"; }}
-                    src={item.image || "/images/dishes/burger.jpeg"}
+                  <img onError={e => { e.currentTarget.src = publicImage("/images/dishes/burger.jpeg"); }}
+                    src={publicImage(item.image || "/images/dishes/burger.jpeg")}
                     alt={item.name}
                   />
 

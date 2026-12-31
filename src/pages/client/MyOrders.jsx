@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
@@ -51,7 +52,7 @@ export default function MyOrders() {
           border-radius: 18px;
           background:
             linear-gradient(90deg, #102e26ed, #102e2660),
-            url("/images/restaurant/interior.png") center/cover;
+            url("${publicImage("/images/restaurant/interior.png")}") center/cover;
           color: white;
         }
 
@@ -513,11 +514,11 @@ export default function MyOrders() {
                     {dishes.map((dish, index) => (
                       <div className="myorder-dish" key={dish?.id || index}>
                         <img
-                          src={dish.image}
+                          src={publicImage(dish.image)}
                           alt={dish.name || "Dish"}
                           onError={(e) => {
                             e.target.onerror = null;
-                            e.target.src = "/images/dishes/burger.jpeg";
+                            e.target.src = publicImage("/images/dishes/burger.jpeg");
                           }}
                         />
 

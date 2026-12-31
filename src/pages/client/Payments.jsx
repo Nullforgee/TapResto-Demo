@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 
 import { useSelector } from "react-redux";
 import {
@@ -52,7 +53,7 @@ export default function Payments() {
           border-radius: 20px;
           background:
             linear-gradient(110deg, rgba(10,38,31,.97), rgba(16,61,51,.82), rgba(16,61,51,.35)),
-            url("/images/restaurant/interior.png") center/cover;
+            url("${publicImage("/images/restaurant/interior.png")}") center/cover;
           display: flex;
           align-items: center;
           justify-content: space-between;

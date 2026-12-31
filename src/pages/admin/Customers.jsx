@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 import  { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -154,7 +155,7 @@ function Customers() {
           border-radius: 18px;
           background:
             linear-gradient(90deg, rgba(10,35,29,.96), rgba(15,61,62,.78)),
-            url('/images/restaurant/interior.png') center/cover;
+            url('${publicImage("/images/restaurant/interior.png")}') center/cover;
           color: white;
         }
 

@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 import { today } from "../../utils/date";
 import { orderTotals } from "../../redux/checkout";
 import { updatePayment, deletePayment } from "../../redux/paymentSlice";
@@ -174,7 +175,7 @@ function Orders() {
           border-radius: 18px;
           background:
             linear-gradient(90deg, rgba(10,35,29,.96), rgba(15,61,62,.78)),
-            url('/images/restaurant/interior.png') center/cover;
+            url('${publicImage("/images/restaurant/interior.png")}') center/cover;
           color: white;
         }
 

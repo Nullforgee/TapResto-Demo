@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
@@ -328,7 +329,7 @@ function Dashboard() {
 
           {popularDishes.map((dish, index) => (
             <div className="dish-item" key={index}>
-              <img onError={e => { e.currentTarget.src = "/images/dishes/burger.jpeg"; }} src={dish.image} alt={dish.name} />
+              <img onError={e => { e.currentTarget.src = publicImage("/images/dishes/burger.jpeg"); }} src={publicImage(dish.image)} alt={dish.name} />
 
               <div className="dish-info">
                 <h4>{dish.name}</h4>

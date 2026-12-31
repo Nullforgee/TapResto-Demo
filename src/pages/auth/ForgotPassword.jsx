@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -16,7 +17,7 @@ export default function ForgotPassword() {
     <>
       <style>{`
         .forgot-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#f7f5f0}
-        .forgot-visual{background:linear-gradient(#102e2660,#102e26d9),url('/images/restaurant/about.jpeg') center/cover;display:flex;align-items:flex-end;padding:55px;color:white}
+        .forgot-visual{background:linear-gradient(#102e2660,#102e26d9),url('${publicImage("/images/restaurant/about.jpeg")}') center/cover;display:flex;align-items:flex-end;padding:55px;color:white}
         .forgot-visual h1{font:48px Georgia;line-height:1.15;margin:0 0 15px}
         .forgot-visual p{font-size:14px;line-height:1.8;color:#eee5d8;max-width:430px}
         .forgot-content{display:grid;place-items:center;padding:30px}

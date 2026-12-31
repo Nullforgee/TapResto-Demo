@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 import { useState } from "react";
 import {
   FiMapPin,
@@ -50,7 +51,7 @@ export default function Contact() {
           border-radius: 18px;
           background:
             linear-gradient(90deg, #0a1713 5%, #102e26d9 48%, #102e2640),
-            url("/images/restaurant/hero.jpeg") center/cover;
+            url("${publicImage("/images/restaurant/hero.jpeg")}") center/cover;
           padding: 45px;
         }
 

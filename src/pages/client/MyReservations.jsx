@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 import { useSelector } from "react-redux";
 import BookingForm from "./BookingForm";
 import { Link } from "react-router-dom";
@@ -24,7 +25,7 @@ export default function MyReservations() {
           border-radius: 18px;
           background:
             linear-gradient(90deg, rgba(13,45,36,.95), rgba(13,45,36,.35)),
-            url("/images/restaurant/interior.png") center/cover;
+            url("${publicImage("/images/restaurant/interior.png")}") center/cover;
           display: flex;
           flex-direction: column;
           justify-content: center;

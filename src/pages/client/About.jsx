@@ -1,10 +1,11 @@
+import { publicImage } from "../../utils/publicImage";
 import { Link } from "react-router-dom";
 export default function About() {
   return (
     <>
       <style>{`
         .about-page{color:#263d32}
-        .about-hero{min-height:390px;border-radius:20px;background:linear-gradient(90deg,#102e26ed,#102e2640),url('/images/restaurant/hero.jpeg') center/cover;display:flex;align-items:center;padding:55px;color:white}
+        .about-hero{min-height:390px;border-radius:20px;background:linear-gradient(90deg,#102e26ed,#102e2640),url('${publicImage("/images/restaurant/hero.jpeg")}') center/cover;display:flex;align-items:center;padding:55px;color:white}
         .about-hero span{font-size:10px;letter-spacing:3px;color:#d9bd88}
         .about-hero h1{color: #FFFFFF !important;font:52px Georgia;max-width:620px;line-height:1.13;margin:17px 0}
         .about-hero p{max-width:490px;color:#eee5d8;line-height:1.8;font-size:14px}
@@ -52,7 +53,7 @@ export default function About() {
           </div>
 
           <img
-            src="/images/restaurant/about.jpeg"
+            src={publicImage("/images/restaurant/about.jpeg")}
             alt="Elegant restaurant interior"
           />
         </section>

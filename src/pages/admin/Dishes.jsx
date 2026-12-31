@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -590,8 +591,8 @@ function Dishes() {
         <div className="dishes-grid">
           {filteredDishes.map((dish) => (
             <div className="dish-card" key={dish.id}>
-              <img onError={e => { e.currentTarget.src = "/images/dishes/burger.jpeg"; }}
-                src={dish.image || "/images/dishes/burger.jpeg"}
+              <img onError={e => { e.currentTarget.src = publicImage("/images/dishes/burger.jpeg"); }}
+                src={publicImage(dish.image || "/images/dishes/burger.jpeg")}
                 alt={dish.name}
               />
 

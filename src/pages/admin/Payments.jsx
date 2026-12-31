@@ -1,3 +1,4 @@
+import { publicImage } from "../../utils/publicImage";
 import { updateOrder } from "../../redux/orderSlice";
 import { today } from "../../utils/date";
 import { useState } from "react";
@@ -167,7 +168,7 @@ function Payments() {
           gap: 20px;
           background:
             linear-gradient(90deg, rgba(12, 43, 35, .96), rgba(12, 43, 35, .65)),
-            url('/images/restaurant/interior.png') center/cover;
+            url('${publicImage("/images/restaurant/interior.png")}') center/cover;
           color: white;
         }
 
